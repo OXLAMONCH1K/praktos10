@@ -1,0 +1,45 @@
+﻿<Window x:Class="Prakt10_Var5.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Зоопарк" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Margin="10">
+            <TextBlock Text="Список животных:" FontWeight="Bold"/>
+            <ListBox x:Name="lb_Animals" Height="300"
+                     SelectionChanged="lb_Animals_SelectionChanged"/>
+            <Button Content="Удалить" Height="25" Margin="0,5"
+                    Click="btnDelete_Click"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Margin="10">
+            <TextBlock Text="Добавить/изменить животное:" FontWeight="Bold"/>
+            <TextBlock Text="Тип животного:"/>
+            <ComboBox x:Name="cb_AnimalType">
+                <ComboBoxItem Content="Млекопитающее"/>
+                <ComboBoxItem Content="Парнокопытное"/>
+                <ComboBoxItem Content="Птица"/>
+            </ComboBox>
+            <TextBlock Text="Кличка:"/>
+            <TextBox x:Name="NameTextBox"/>
+            <TextBlock Text="Возраст:"/>
+            <TextBox x:Name="AgeTextBox"/>
+            <TextBlock Text="Питание:"/>
+            <TextBox x:Name="FoodTextBox"/>
+            <StackPanel Orientation="Horizontal" Margin="0,10">
+                <Button Content="Добавить" Width="80" Margin="5"
+                        Click="btnAdd_Click"/>
+                <Button Content="Изменить" Width="80" Margin="5"
+                        Click="btnChange_Click"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Button Content="О программе" Width="100" Margin="5"
+                        Click="btnAbout_Click"/>
+                <Button Content="Выход" Width="80" Margin="5"
+                        Click="btnExit_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
